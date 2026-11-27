@@ -1,4 +1,13 @@
-<script setup></script>
+<script setup>
+import { onMounted } from 'vue'
+import { addDoc, collection } from 'firebase/firestore'
+import { db } from './firebase'
+
+onMounted(async () => {
+  const doc = await addDoc(collection(db, 'test'), { hej: 'verden' })
+  console.log('Gemt med id:', doc.id)
+})
+</script>
 
 <template>
   <h1>You did it!</h1>
